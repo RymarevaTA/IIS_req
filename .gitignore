@@ -1,0 +1,6 @@
+*.csv
+*.pkl
+*.xlsx
+.venv*/
+*.DS_Store
+__pycache__/
