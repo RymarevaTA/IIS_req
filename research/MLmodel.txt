@@ -1,0 +1,38 @@
+artifact_path: model
+flavors:
+  catboost:
+    catboost_version: 1.2.8
+    code: null
+    data: model.cb
+    model_type: CatBoostRegressor
+    save_format: cbm
+  python_function:
+    data: model.cb
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.catboost
+    python_version: 3.9.6
+mlflow_version: 2.16.0
+model_size_bytes: 218069
+model_uuid: b6d66756f64f4d6b8993d85b979f8494
+run_id: c7cc5bdb868b4cca9a27464695b3dcf0
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "long", "name": "Age", "required": true}, {"type": "string",
+    "name": "Gender", "required": true}, {"type": "string", "name": "Ethnicity", "required":
+    true}, {"type": "string", "name": "ParentalEducation", "required": true}, {"type":
+    "double", "name": "StudyTimeWeekly", "required": true}, {"type": "long", "name":
+    "Absences", "required": true}, {"type": "string", "name": "Tutoring", "required":
+    true}, {"type": "string", "name": "ParentalSupport", "required": true}, {"type":
+    "string", "name": "Extracurricular", "required": true}, {"type": "string", "name":
+    "Sports", "required": true}, {"type": "string", "name": "Music", "required": true},
+    {"type": "string", "name": "Volunteering", "required": true}, {"type": "string",
+    "name": "GradeClass", "required": true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "float64", "shape": [-1]}}]'
+  params: null
+utc_time_created: '2025-10-24 10:11:30.338997'

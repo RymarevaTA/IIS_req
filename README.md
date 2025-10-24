@@ -12,28 +12,28 @@
 https://www.kaggle.com/datasets/rabieelkharoua/students-performance-dataset
 ## **Настройка проекта**  
 
-### ** Клонирование репозитория**  
+### Клонирование репозитория 
 ```bash
-git clone <ссылка>
+git clone https://github.com/RymarevaTA/IIS_req.git
 ``` 
 ```bash
-cd <название_проекта>
+cd IIS_req
 ```
 
-### ** Создание и активация виртуального окружения**  
+### Создание и активация виртуального окружения
 ```bash
-python -m venv <имя_окружения>
+python -m venv .venv_iis
 ```
 - **Linux/macOS**:  
   ```bash
-  source <имя_окружения>/bin/activate
+  source .venv_iis/bin/activate
   ```
 - **Windows**:  
   ```bash
-  <имя_окружения>\Scripts\activate
+  .venv_iis/Scripts/activate
   ```
 
-### ** Установка зависимостей**  
+### Установка зависимостей 
 ```bash
 pip install -r requirements.txt
 ```
@@ -54,3 +54,49 @@ pip install -r requirements.txt
 
 **Результат:**  
 - Получен чистый датасет с корректными типами столбцов (включая категориальные) и сохранён для дальнейшего моделирования (pickle — для сохранения dtypes).
+
+## **Запуск MLflow**
+
+Для логирования и отслеживания экспериментов используется MLflow.  
+Чтобы запустить MLflow UI:
+
+1. Перейдите в директорию `mlflow/`:
+   ```bash
+   cd mlflow
+   ```
+
+2. Запустите bash-скрипт:
+   ```bash
+   bash run_mlflow.sh
+   ```
+
+3. Интерфейс будет доступен по адресу: [http://127.0.0.1:5000](http://127.0.0.1:5000)
+
+---
+
+## **Результаты исследования**
+
+**Лучшая модель:**  
+Модель, показавшая наилучшее качество — `CatBoostRegressor`, обученная на исходных признаках датасета.
+
+**Качество модели на тестовой выборке:**  
+- MAE: `0.148`  
+- R^2: `0.953`  
+- MSE: `0.038`
+
+**Параметры модели (оптимизированные через Optuna):**
+- `iterations=338`
+- `depth=5`
+- `learning_rate=0.058`
+- `l2_leaf_reg=5.057`
+- `random_strength=0.473`
+- `bagging_temperature=0.599`
+
+**run_id финальной модели (Production):**
+```
+Name experiment: catboost_best_fullfit
+Run ID: c7cc5bdb868b4cca9a27464695b3dcf0
+```
+
+**Модель зарегистрирована как `gpa_rf `, версия `4`**
+и переведена в стадию `Production`.

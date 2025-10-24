@@ -4,3 +4,8 @@
 .venv*/
 *.DS_Store
 __pycache__/
+mlflow/mlruns/
+mlflow/mlflow.db
+research/mlruns/
+research/catboost_info
+research/mlflow.db
