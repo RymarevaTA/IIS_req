@@ -1,0 +1,45 @@
+version: "3.9"
+
+services:
+  prediction_service:
+    image: student_gpa_service:2
+    build:
+      context: ./ml_service
+      dockerfile: Dockerfile
+    container_name: prediction_service
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/models
+
+  requests_service:
+    image: requests_service:1
+    build:
+      context: ./requests
+      dockerfile: Dockerfile
+    container_name: requests_service
+    depends_on:
+      - prediction_service
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - prediction_service
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - ./grafana:/var/lib/grafana
+    depends_on:
+      - prometheus  

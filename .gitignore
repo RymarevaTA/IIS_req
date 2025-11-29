@@ -9,3 +9,5 @@ mlflow/mlflow.db
 research/mlruns/
 research/catboost_info
 research/mlflow.db
+services/grafana/plugins
+services/grafana/grafana.db
